@@ -17,9 +17,9 @@
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "isolatedModules": true,
-        "rootDir": "./src",
+        "rootDir": ".",
         "outDir": ".spraxium/dist"
     },
-    "include": ["src"],
-    "exclude": ["node_modules", ".spraxium"]
+    "include": ["src", "spraxium.config.ts"],
+    "exclude": ["node_modules", "dist"]
 }
