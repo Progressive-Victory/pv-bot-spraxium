@@ -1,8 +1,8 @@
 import { Ctx, SlashCommandHandler } from '@spraxium/common';
 import { ModalService } from '@spraxium/components';
 import type { ChatInputCommandInteraction } from 'discord.js';
-import { RepeatMessageModal } from './repeat-messages.modal';
-import { TestRepeatMessagesCommand } from './repeat-messages.command';
+import { RepeatMessageModal } from './modal';
+import { TestRepeatMessagesCommand } from './slash-command';
 
 @SlashCommandHandler(TestRepeatMessagesCommand)
 export class RepeatMessagesCommandHandler {

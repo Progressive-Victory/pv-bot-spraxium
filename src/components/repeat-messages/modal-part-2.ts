@@ -8,24 +8,10 @@ import {
 } from "@spraxium/components";
 
 @ModalComponent({
-  id: "repeat-message-modal",
+  id: "repeat-message-modal-part-2",
   title: "Start Reoccuring Message",
 })
-export class RepeatMessageModal {
-  @ModalInput({
-    label: "Title and Description",
-    placeholder: "The contents of the message. The first line will be used as the title of the message",
-    style: "paragraph",
-  })
-  description_field!: string;
-
-  @ModalInput({
-    label: "Repeat Count",
-    placeholder: "Number of times to repeat. Leave blank to repeat indefinitely",
-    required: false,
-  })
-  repeat_count!: string;
-
+export class RepeatMessageModalPart2 {
   @ModalCheckboxGroup({ label: "Repeat Days", minValues: 1})
   @ModalChoice({ label: "Sunday", value: "sunday" })
   @ModalChoice({ label: "Monday", value: "monday" })
@@ -37,17 +23,28 @@ export class RepeatMessageModal {
   days!: string[];
 
   @ModalInput({
-    label: "Start Datetime",
-    placeholder: "Date and time after which these messages will be posted",
+    label: "Start Date",
+    placeholder: "Date after which these messages will be posted",
     minLength: 3,
     maxLength: 50,
     style: "short",
   })
-  title_field!: string;
+  start_date!: string;
 
-  @ModalChannelSelect({
-    label: "Channel",
-    description: "The channel to post the message to"
+  @ModalInput({
+    label: "Post Time",
+    placeholder: "Time to post the repeating messages",
+    minLength: 3,
+    maxLength: 50,
+    style: "short",
   })
-  channel_id!: string;
+  time!: string;
+
+  @ModalInput({
+    label: "Raw Cron Input",
+    placeholder: "Raw Cron input. Advanced users only",
+    style: "short",
+    required: false,
+  })
+  cron_input!: string;
 }
