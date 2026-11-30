@@ -13,7 +13,7 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     args: 
       - push
-      - "us-central1-docker.pkg.dev/$PROJECT_ID/docker-deploy/pv-bot:$SHOTR_SHA"
+      - "us-central1-docker.pkg.dev/$PROJECT_ID/docker-deploy/pv-bot:$SHORT_SHA"
     env:
       - "DOCKER_BUILDKIT=1"
 
