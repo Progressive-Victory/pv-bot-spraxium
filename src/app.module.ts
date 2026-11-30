@@ -1,8 +1,12 @@
-import { ExampleModule } from './modules/example/example.module'
-import { MuteModule } from './modules/mute/mute.module'
+import {
+    ExampleModule,
+    SettingsModule,
+    MuteModule,
+    LogsModule,
+} from './modules'
 import { Module } from '@spraxium/common'
 
 @Module({
-    imports: [ExampleModule, MuteModule],
+    imports: [ExampleModule, LogsModule, MuteModule, SettingsModule],
 })
 export class AppModule {}

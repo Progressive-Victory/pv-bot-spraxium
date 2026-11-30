@@ -39,6 +39,10 @@ export class PvApiService implements SpraxiumOnBoot {
         discordStateRole(abbr: string): `/discord/state-roles/${string}` {
             return `/discord/state-roles/${abbr}`
         },
+
+        discordUser(discordUserId: string): `/discordUsers/${string}` {
+            return `/discordUsers/${discordUserId}`
+        },
     }
 
     constructor(private readonly env: AppEnv) {
@@ -91,12 +95,11 @@ export class PvApiService implements SpraxiumOnBoot {
         }
 
         if (!res.ok) {
-            console.error(
-                Error(
-                    `API threw exception: ${res.status} ${res.statusText}${res.body ? '\n' + (await res.text()) : ''}`
-                )
+            const err = Error(
+                `API threw exception: ${res.status} ${res.statusText}${res.body ? '\n' + (await res.text()) : ''}`
             )
-            return
+            console.error(err)
+            throw err
         }
 
         return this.parseResponse<R>(res, schema)
