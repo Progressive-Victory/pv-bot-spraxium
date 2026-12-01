@@ -8,7 +8,7 @@ export class BanCommand {
         minLength: 1,
         maxLength: 300
     })
-    @SlashOption.Boolean('delete-message', {
+    @SlashOption.Boolean('delete-messages', {
         description: 'Should user messages be deleted?',
         required: true,
         choices: [
