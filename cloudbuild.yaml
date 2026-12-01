@@ -34,5 +34,5 @@ options:
 
 availableSecrets:
   secretManager:
-    - versionName: "projects/$PROJECT_NUMBER/secrets/bot-tokent/versions/latest"
+    - versionName: "projects/$PROJECT_NUMBER/secrets/bot-token/versions/latest"
       env: "PV_DISCORD_TOKEN"
