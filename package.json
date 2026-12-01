@@ -9,7 +9,7 @@
     },
     "scripts": {
         "dev": "spraxium dev",
-        "build": "spraxium build",
+        "build": "node esbuild.config.js --bundle",
         "start": "spraxium start",
         "prettier": "prettier --write --ignore-path .prettierignore .",
         "prettier-ci": "prettier --check --ignore-path .prettierignore ."
