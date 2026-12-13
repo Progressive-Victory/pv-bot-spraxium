@@ -51,3 +51,12 @@ body:
                 * [etc.]
       validations:
           required: true
+    - type: input
+      id: estimated-time
+      attributes:
+          label: Estimated Work Time
+          description: Approximately how long will it take to develop this feature?
+          placeholder: 1 week
+      validations:
+          required: false
+    
