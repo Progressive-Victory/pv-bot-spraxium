@@ -22,6 +22,8 @@ import {
     subtext,
     Colors,
     type User,
+    roleMention,
+    channelMention,
 } from 'discord.js'
 import { type DiscordStateRole, zDiscordStateRole } from 'pv-contracts/data'
 import {
@@ -47,13 +49,13 @@ function formatConfig(
 ): string {
     let content = `State name: ${state.name} (${state.abbreviation.toUpperCase()})\n`
     if (configuration.memberRoleId)
-        content += `Member role: <@&${configuration.memberRoleId}>\n`
+        content += `Member role: ${roleMention(configuration.memberRoleId)}\n`
     if (configuration.memberChannelId)
-        content += `Member channel: <#${configuration.memberChannelId}>\n`
+        content += `Member channel: ${channelMention(configuration.memberChannelId)}\n`
     if (configuration.teamRoleId)
-        content += `Team role: <@&${configuration.teamRoleId}>\n`
+        content += `Team role: ${roleMention(configuration.teamRoleId)}\n`
     if (configuration.teamChannelId)
-        content += `Team channel: <#${configuration.teamChannelId}>\n`
+        content += `Team channel: ${channelMention(configuration.teamChannelId)}\n`
     return content
 }
 
@@ -208,6 +210,7 @@ export class StateAdminViewConfigHandler {
         const content = formatConfig(state, configuration)
         interaction.reply({
             flags: MessageFlags.Ephemeral,
+            allowedMentions: { parse: [] },
             content: content,
         })
     }
