@@ -104,6 +104,7 @@ async function log(
 
     await moderationChannel.send({
         flags: MessageFlags.IsComponentsV2,
+        allowedMentions: { parse: [] },
         components: [container],
     })
 }
@@ -210,7 +211,6 @@ export class StateAdminViewConfigHandler {
         const content = formatConfig(state, configuration)
         interaction.reply({
             flags: MessageFlags.Ephemeral,
-            allowedMentions: { parse: [] },
             content: content,
         })
     }
