@@ -91,6 +91,12 @@ Currently only voice mutes are supported.
 
 File: `src\modules\mute\mute.module.ts`
 
+### State Admin
+
+Handles the `/state-admin` command (see below). Logs are currently sent to the `#moderation-log` channel.
+
+File: `src\modules\state-admin\state-admin.module.ts`
+
 ### YOUR MODULE HERE
 
 ## Commands
@@ -108,6 +114,17 @@ The command's action is handled by the file `src\modules\example\handlers\exampl
 ### Mute
 
 Mutes a user for a given duration. The user can be muted for a set duration anywhere between 3 minutes and 24 hours. Administrators and bots may not be muted.
+
+### State Admin
+
+`/state-admin member set`
+Sets the public member role and/or the public member channel for the given state.
+
+`/state-admin team set`
+Sets the private team role and/or the private team channel for the given state.
+
+`/state-admin view-config`
+View the configuration for the given state, including the roles and channels for the members and the state team.
 
 ## Features
 
